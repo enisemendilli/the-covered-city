@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE COVERED CITY — Metro City 2050</title>
+  <meta name="description"
+    content="Explore Metro City 2050 — a dystopian green-washed surveillance city. Uncover the truth behind the Urban Vegetation Vitality Index." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Scanline Overlay -->
+  <div id="scanline-overlay"></div>
+
+  <!-- Particle Container -->
+  <div id="particles"></div>
+
+  <!-- ======================== TITLE SCREEN ======================== -->
+  <div id="title-screen" class="screen active">
+    <div class="title-vines-left"></div>
+    <div class="title-vines-right"></div>
+    <div class="title-content">
+      <div class="title-badge">VCD210 — FINAL PROJECT</div>
+      <div class="title-uvvi-logo">
+        <svg viewBox="0 0 80 80" class="eye-icon">
+          <ellipse cx="40" cy="40" rx="35" ry="22" fill="none" stroke="#00ff88" stroke-width="2" />
+          <circle cx="40" cy="40" r="12" fill="none" stroke="#00ff88" stroke-width="2" />
+          <circle cx="40" cy="40" r="5" fill="#00ff88" />
+          <line x1="5" y1="40" x2="15" y2="40" stroke="#00ff88" stroke-width="1" opacity="0.5" />
+          <line x1="65" y1="40" x2="75" y2="40" stroke="#00ff88" stroke-width="1" opacity="0.5" />
+        </svg>
+      </div>
+      <h1 class="title-main">THE COVERED<br />CITY</h1>
+      <p class="title-subtitle">METRO CITY 2050 — URBAN VEGETATION VITALITY INDEX</p>
+      <p class="title-tagline">"Your Green Is Your Worth"</p>
+      <button id="btn-enter" class="btn-propaganda" onclick="game.goToCreator()">
+        <span class="btn-text">ENTER METRO CITY</span>
+        <span class="btn-scan"></span>
+      </button>
+      <div class="title-credits">
+        <span>PRESENTED BY</span>
+        <span class="credit-names">ENISE · SARAH · ARAS · AHMET</span>
+      </div>
+    </div>
+    <div class="title-ticker">
+      <div class="ticker-content">
+        ⚠ UVVI COMPLIANCE MANDATORY // ALL CITIZENS MUST MAINTAIN MINIMUM SCORE 500 // GREEN IS NOT OPTIONAL // REPORT
+        VIOLATIONS TO YOUR LOCAL INSPECTOR // NEXT DISTRICT AUDIT: CYCLE 47 // REMEMBER: YOUR GREEN IS YOUR WORTH ⚠ UVVI
+        COMPLIANCE MANDATORY // ALL CITIZENS MUST MAINTAIN MINIMUM SCORE 500 // GREEN IS NOT OPTIONAL // REPORT VIOLATIONS
+        TO YOUR LOCAL INSPECTOR // NEXT DISTRICT AUDIT: CYCLE 47 // REMEMBER: YOUR GREEN IS YOUR WORTH ⚠
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== CHARACTER CREATOR ======================== -->
+  <div id="creator-screen" class="screen">
+    <div class="creator-overlay"></div>
+    <div class="creator-content">
+      <div class="creator-header">
+        <div class="creator-badge">UVVI CITIZEN REGISTRATION</div>
+        <h2 class="creator-title">CREATE YOUR CITIZEN</h2>
+        <p class="creator-sub">Customize your appearance for Metro City 2050</p>
+      </div>
+
+      <div class="creator-body">
+        <!-- Character Preview -->
+        <div class="creator-preview">
+          <div class="preview-frame">
+            <svg id="char-svg" viewBox="0 0 200 360" class="char-svg">
+              <!-- Head -->
+              <circle id="svg-head" cx="100" cy="65" r="35" fill="#c4956a"/>
+              <!-- Hair -->
+              <path id="svg-hair" d="" fill="#333"/>
+              <!-- Body -->
+              <rect id="svg-body" x="65" y="100" width="70" height="110" rx="8" fill="#555"/>
+              <!-- Arms -->
+              <rect id="svg-arm-l" x="45" y="105" width="20" height="80" rx="8" fill="#c4956a"/>
+              <rect id="svg-arm-r" x="135" y="105" width="20" height="80" rx="8" fill="#c4956a"/>
+              <!-- Legs -->
+              <rect id="svg-leg-l" x="70" y="210" width="24" height="90" rx="8" fill="#555"/>
+              <rect id="svg-leg-r" x="106" y="210" width="24" height="90" rx="8" fill="#555"/>
+              <!-- Feet -->
+              <ellipse id="svg-foot-l" cx="82" cy="305" rx="16" ry="8" fill="#333"/>
+              <ellipse id="svg-foot-r" cx="118" cy="305" rx="16" ry="8" fill="#333"/>
+              <!-- Accessory slot -->
+              <g id="svg-accessory"></g>
+              <!-- Extra effects -->
+              <g id="svg-effects"></g>
+            </svg>
+            <div class="preview-scan"></div>
+          </div>
+          <div class="preview-score-box">
+            <span class="score-label">UVVI SCORE</span>
+            <span class="score-value" id="creator-score">0</span>
+            <span class="score-tier" id="creator-tier">UNREGISTERED</span>
+          </div>
+        </div>
+
+        <!-- Options Panel -->
+        <div class="creator-options">
+          <!-- Skin -->
+          <div class="option-group" id="opt-skin">
+            <div class="option-label">SKIN TONE</div>
+            <div class="option-row">
+              <button class="opt-btn active" data-cat="skin" data-val="0" onclick="creator.pick('skin',0)">
+                <span class="opt-swatch" style="background:#c4956a"></span>Natural
+              </button>
+              <button class="opt-btn" data-cat="skin" data-val="1" onclick="creator.pick('skin',1)">
+                <span class="opt-swatch" style="background:#8fbf7a"></span>Light Green
+              </button>
+              <button class="opt-btn" data-cat="skin" data-val="2" onclick="creator.pick('skin',2)">
+                <span class="opt-swatch" style="background:#3da832"></span>Chlorophyll
+              </button>
+              <button class="opt-btn" data-cat="skin" data-val="3" onclick="creator.pick('skin',3)">
+                <span class="opt-swatch" style="background:#00ff88"></span>Neon Toxic
+              </button>
+            </div>
+          </div>
+          <!-- Hair -->
+          <div class="option-group" id="opt-hair">
+            <div class="option-label">HAIR</div>
+            <div class="option-row">
+              <button class="opt-btn active" data-cat="hair" data-val="0" onclick="creator.pick('hair',0)">Normal</button>
+              <button class="opt-btn" data-cat="hair" data-val="1" onclick="creator.pick('hair',1)">🍃 Leaf Mohawk</button>
+              <button class="opt-btn" data-cat="hair" data-val="2" onclick="creator.pick('hair',2)">🌿 Vine Locks</button>
+              <button class="opt-btn" data-cat="hair" data-val="3" onclick="creator.pick('hair',3)">🌱 Moss Crown</button>
+              <button class="opt-btn" data-cat="hair" data-val="4" onclick="creator.pick('hair',4)">🌳 Tree Canopy</button>
+            </div>
+          </div>
+          <!-- Outfit -->
+          <div class="option-group" id="opt-outfit">
+            <div class="option-label">OUTFIT</div>
+            <div class="option-row">
+              <button class="opt-btn active" data-cat="outfit" data-val="0" onclick="creator.pick('outfit',0)">Regular</button>
+              <button class="opt-btn" data-cat="outfit" data-val="1" onclick="creator.pick('outfit',1)">♻️ Recycled</button>
+              <button class="opt-btn" data-cat="outfit" data-val="2" onclick="creator.pick('outfit',2)">🪵 Bark Armor</button>
+              <button class="opt-btn" data-cat="outfit" data-val="3" onclick="creator.pick('outfit',3)">🍃 Leaf Suit</button>
+              <button class="opt-btn" data-cat="outfit" data-val="4" onclick="creator.pick('outfit',4)">🌸 Wearable Garden</button>
+            </div>
+          </div>
+          <!-- Footwear -->
+          <div class="option-group" id="opt-feet">
+            <div class="option-label">FOOTWEAR</div>
+            <div class="option-row">
+              <button class="opt-btn active" data-cat="feet" data-val="0" onclick="creator.pick('feet',0)">Shoes</button>
+              <button class="opt-btn" data-cat="feet" data-val="1" onclick="creator.pick('feet',1)">♻️ Recycled Sandals</button>
+              <button class="opt-btn" data-cat="feet" data-val="2" onclick="creator.pick('feet',2)">🌿 Barefoot + Moss</button>
+              <button class="opt-btn" data-cat="feet" data-val="3" onclick="creator.pick('feet',3)">🌳 Root Stilts</button>
+            </div>
+          </div>
+          <!-- Accessory -->
+          <div class="option-group" id="opt-acc">
+            <div class="option-label">ACCESSORY</div>
+            <div class="option-row">
+              <button class="opt-btn active" data-cat="acc" data-val="0" onclick="creator.pick('acc',0)">None</button>
+              <button class="opt-btn" data-cat="acc" data-val="1" onclick="creator.pick('acc',1)">👜 Tote Bag</button>
+              <button class="opt-btn" data-cat="acc" data-val="2" onclick="creator.pick('acc',2)">🌿 Vine Earrings</button>
+              <button class="opt-btn" data-cat="acc" data-val="3" onclick="creator.pick('acc',3)">☀️ Photosynthesis Pack</button>
+              <button class="opt-btn" data-cat="acc" data-val="4" onclick="creator.pick('acc',4)">🦜 Parrot Drone</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Commentary -->
+      <div class="creator-commentary" id="creator-commentary">
+        Welcome to UVVI Citizen Registration. Please configure your appearance for compliance assessment.
+      </div>
+
+      <button class="btn-propaganda" onclick="creator.startScenarios()">
+        <span class="btn-text">BEGIN YOUR DAY IN METRO CITY</span>
+        <span class="btn-scan"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== SCENARIO SCREEN ======================== -->
+  <div id="scenario-screen" class="screen">
+    <div class="scenario-overlay"></div>
+    <div class="scenario-content">
+      <div class="scenario-header">
+        <div class="scenario-badge" id="scenario-badge">SCENARIO 1 / 5</div>
+        <div class="scenario-score-mini">UVVI: <span id="scenario-score">0</span></div>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-time" id="scenario-time">06:00 AM</div>
+        <h2 class="scenario-title" id="scenario-title">MORNING ROUTINE</h2>
+        <p class="scenario-prompt" id="scenario-prompt">Your alarm goes off. How do you start your day?</p>
+        <div class="scenario-choices" id="scenario-choices">
+          <!-- Choices injected by JS -->
+        </div>
+      </div>
+      <div class="scenario-reaction hidden" id="scenario-reaction">
+        <div class="reaction-score" id="reaction-score">+0</div>
+        <div class="reaction-text" id="reaction-text">Commentary here</div>
+        <button class="btn-propaganda btn-small" id="reaction-next" onclick="creator.nextScenario()">
+          <span class="btn-text">CONTINUE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== SCORE REVEAL SCREEN ======================== -->
+  <div id="reveal-screen" class="screen">
+    <div class="reveal-overlay"></div>
+    <div class="reveal-content">
+      <div class="reveal-badge">UVVI ASSESSMENT COMPLETE</div>
+      <div class="reveal-score-display">
+        <div class="reveal-score-num" id="reveal-score">0</div>
+        <div class="reveal-score-label">FINAL UVVI SCORE</div>
+      </div>
+      <div class="reveal-tier-badge" id="reveal-tier">COMPLIANT</div>
+      <p class="reveal-result" id="reveal-result">Result text here</p>
+      <div class="reveal-char-mini">
+        <svg id="reveal-char-svg" viewBox="0 0 200 360" class="char-svg-mini"></svg>
+      </div>
+      <div class="reveal-penalty" id="reveal-penalty"></div>
+      <button class="btn-propaganda" onclick="creator.enterCity()">
+        <span class="btn-text">ENTER THE COVERED CITY</span>
+        <span class="btn-scan"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== GAME SCREEN ======================== -->
+  <div id="game-screen" class="screen">
+    <!-- Top HUD -->
+    <div id="game-hud">
+      <div class="hud-left">
+        <div class="hud-district" id="hud-district">THE CANOPY</div>
+        <div class="hud-district-sub" id="hud-district-sub">Elite Green District</div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-artifacts" id="hud-artifacts">
+          <span class="artifact-pip" id="pip-1"></span>
+          <span class="artifact-pip" id="pip-2"></span>
+          <span class="artifact-pip" id="pip-3"></span>
+        </div>
+        <div class="hud-artifact-label">ARTIFACTS: <span id="artifact-count">0</span>/3</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-uvvi-badge">UVVI ACTIVE</div>
+        <div class="hud-cycle" id="hud-cycle">CYCLE 47</div>
+      </div>
+    </div>
+
+    <!-- Propaganda Ticker -->
+    <div id="propaganda-ticker">
+      <div class="ticker-content" id="ticker-text">
+        ⚠ ATTENTION CITIZENS: YOUR GREEN IS YOUR WORTH // MAINTAIN YOUR VEGETATION INDEX // COMPLIANCE IS PROSPERITY //
+        REPORT SUSPICIOUS ACTIVITY ⚠ ATTENTION CITIZENS: YOUR GREEN IS YOUR WORTH // MAINTAIN YOUR VEGETATION INDEX //
+        COMPLIANCE IS PROSPERITY // REPORT SUSPICIOUS ACTIVITY ⚠
+      </div>
+    </div>
+
+    <!-- Main Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Navigation Arrows -->
+    <button class="nav-arrow nav-left" id="nav-left" onclick="game.navigateDistrict(-1)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15,18 9,12 15,6" />
+      </svg>
+      <span class="nav-label" id="nav-left-label">PREV</span>
+    </button>
+    <button class="nav-arrow nav-right" id="nav-right" onclick="game.navigateDistrict(1)">
+      <span class="nav-label" id="nav-right-label">NEXT</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9,18 15,12 9,6" />
+      </svg>
+    </button>
+
+    <!-- Interaction Prompt -->
+    <div id="interact-prompt" class="hidden">
+      <span class="prompt-key">CLICK</span>
+      <span class="prompt-text" id="prompt-text">to interact</span>
+    </div>
+
+    <!-- Event Notification -->
+    <div id="event-notification" class="hidden">
+      <div class="event-icon" id="event-icon">⚠</div>
+      <div class="event-text" id="event-text"></div>
+    </div>
+
+    <!-- District Map (minimap) -->
+    <div id="district-map">
+      <div class="map-node active" id="map-canopy" onclick="game.goToDistrict(0)" title="The Canopy">
+        <span class="map-icon">🏛️</span>
+        <span class="map-label">CANOPY</span>
+      </div>
+      <div class="map-connector"></div>
+      <div class="map-node" id="map-spine" onclick="game.goToDistrict(1)" title="Central Spine">
+        <span class="map-icon">📡</span>
+        <span class="map-label">SPINE</span>
+      </div>
+      <div class="map-connector"></div>
+      <div class="map-node" id="map-undergrowth" onclick="game.goToDistrict(2)" title="The Undergrowth">
+        <span class="map-icon">🏚️</span>
+        <span class="map-label">UNDER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== ARTIFACT POPUP ======================== -->
+  <div id="artifact-popup" class="screen">
+    <div class="artifact-overlay"></div>
+    <div class="artifact-content">
+      <div class="artifact-badge">ARTIFACT RECOVERED</div>
+      <div class="artifact-image-frame">
+        <img id="artifact-image" src="" alt="Artifact" />
+        <div class="artifact-scan-line"></div>
+      </div>
+      <h2 class="artifact-title" id="artifact-title">ARTIFACT NAME</h2>
+      <p class="artifact-description" id="artifact-description">Description here</p>
+      <div class="artifact-lore" id="artifact-lore">Lore text here</div>
+      <button class="btn-propaganda btn-small" onclick="game.closeArtifact()">
+        <span class="btn-text">CONTINUE INVESTIGATION</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== NPC DIALOG ======================== -->
+  <div id="npc-dialog" class="hidden">
+    <div class="dialog-header">
+      <span class="dialog-name" id="dialog-name">CITIZEN</span>
+      <span class="dialog-score" id="dialog-score">UVVI: 750</span>
+    </div>
+    <p class="dialog-text" id="dialog-text">Dialog text here</p>
+    <button class="btn-dialog" onclick="game.closeDialog()">DISMISS</button>
+  </div>
+
+  <!-- ======================== ENDING SCREEN ======================== -->
+  <div id="ending-screen" class="screen">
+    <div class="ending-overlay"></div>
+    <div class="ending-content">
+      <div class="ending-glitch" data-text="SYSTEM COMPROMISED">SYSTEM COMPROMISED</div>
+      <h2 class="ending-title">THE TRUTH BEHIND THE GREEN</h2>
+      <div class="ending-manifesto">
+        <p class="manifesto-line">The city told us green meant good.</p>
+        <p class="manifesto-line">That vegetation meant vitality.</p>
+        <p class="manifesto-line">That a score could measure your worth.</p>
+        <br />
+        <p class="manifesto-line">But the greenery was a mask —</p>
+        <p class="manifesto-line">draped over the same systems of inequality,</p>
+        <p class="manifesto-line">the same surveillance, the same control.</p>
+        <br />
+        <p class="manifesto-line">The UVVI didn't measure sustainability.</p>
+        <p class="manifesto-line">It measured <em>compliance</em>.</p>
+        <br />
+        <p class="manifesto-line">The drones didn't protect nature.</p>
+        <p class="manifesto-line">They enforced <em>appearance</em>.</p>
+        <br />
+        <p class="manifesto-line">The billboards didn't inspire change.</p>
+        <p class="manifesto-line">They manufactured <em>obedience</em>.</p>
+        <br />
+        <p class="manifesto-line highlight">Being ecological and appearing ecological</p>
+        <p class="manifesto-line highlight">are not the same thing.</p>
+        <br />
+        <p class="manifesto-line">What would a city look like</p>
+        <p class="manifesto-line">if it cared about the earth</p>
+        <p class="manifesto-line">as much as it cared about</p>
+        <p class="manifesto-line highlight">looking like it does?</p>
+      </div>
+      <div class="ending-artifacts">
+        <h3>EVIDENCE COLLECTED</h3>
+        <div class="ending-artifact-grid">
+          <div class="ending-artifact-card">
+            <img src="assets/artifact1.png" alt="UVVI ID Card" />
+            <span>UVVI Identity Card</span>
+          </div>
+          <div class="ending-artifact-card">
+            <img src="assets/artifact2.png" alt="Propaganda Billboard" />
+            <span>Propaganda Billboard</span>
+          </div>
+          <div class="ending-artifact-card">
+            <img src="assets/artifact3.png" alt="Surveillance Drone" />
+            <span>Surveillance Drone</span>
+          </div>
+        </div>
+      </div>
+      <div class="ending-credits">
+        <p>THE COVERED CITY</p>
+        <p class="ending-by">A speculative simulation by</p>
+        <p class="ending-names">Enise · Sarah · Aras · Ahmet</p>
+        <p class="ending-course">VCD210 — Final Project</p>
+      </div>
+      <button class="btn-propaganda" onclick="game.restart()">
+        <span class="btn-text">RESTART SIMULATION</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="creator.js"></script>
+  <script src="game.js"></script>
+</body>
+
+</html>
